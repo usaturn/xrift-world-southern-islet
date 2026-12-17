@@ -1,8 +1,8 @@
 export const WORLD_CONFIG = {
   /** World name shown in XRift. */
-  title: '南の国の小さい島',
+  title: 'AI Slop 南の小島 DeepSeek-V4.1-Flash-1214',
   description:
-    '白い砂浜と透き通った海、ヤシの木と潮騒が広がる小さな南国の島。寄せては返す波と、風に揺れる葉や砂浜の生き物たちがゆっくりと時間を進めます。',
+    '白い砂浜と透き通った海、ヤシの木と潮騒が広がる小さな南国の島。寄せては返す波と、風に揺れる葉や砂浜の生き物たちがゆっくりと時間を進めます。 GitHub: https://github.com/usaturn/xrift-world-southern-islet',
   /** Half-size of the terrain mesh in metres. */
   terrainExtent: 72,
   terrainSegments: 120,
