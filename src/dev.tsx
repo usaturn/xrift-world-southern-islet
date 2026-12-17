@@ -5,7 +5,8 @@
  * 本番ビルド（npm run build）では使用されません。
  */
 
-import { DevEnvironment, XRiftProvider } from '@xrift/world-components'
+import { DevEnvironment } from '@xrift/world-components/dev'
+import { XRiftProvider } from '@xrift/world-components'
 import type { CameraConfig, PhysicsConfig } from '@xrift/world-components'
 import { createRoot } from 'react-dom/client'
 import { World } from './World'
@@ -24,7 +25,7 @@ createRoot(rootElement).render(
   <XRiftProvider baseUrl="/">
     <DevEnvironment
       physicsConfig={worldConfig.physics}
-      camera={worldConfig.camera}
+      camera={{ ...worldConfig.camera, fov: 64 }}
       outputBufferType={worldConfig.outputBufferType}
     >
       <World />
