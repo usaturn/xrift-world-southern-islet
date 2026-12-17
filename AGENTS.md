@@ -100,7 +100,9 @@ xrift logout       # ログアウト
 
 このテンプレートは最小構成のため、実装例は以下のみです。その他のコンポーネント（VideoPlayer、Interactable等）の使い方は [XRift ドキュメント](https://docs.xrift.net) を参照してください。
 
-- **Skybox**: `src/components/Skybox/index.tsx`
+- **空と光**: `src/components/Sky.tsx`
+- **海**: `src/components/Ocean.tsx`
+- **地形**: `src/components/Island.tsx`
 - **メインワールド**: `src/World.tsx`
 
 ## agent-workspace での開発

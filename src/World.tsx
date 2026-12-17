@@ -1,9 +1,16 @@
+import { useFrame } from '@react-three/fiber'
 import { SpawnPoint } from '@xrift/world-components'
-import { RigidBody } from '@react-three/rapier'
-import { useRef } from 'react'
-import { Mesh } from 'three'
-import { Skybox } from './components/Skybox'
-import { COLORS, WORLD_CONFIG } from './constants'
+import { AmbientAudio } from './components/AmbientAudio.tsx'
+import { BeachProps } from './components/BeachProps.tsx'
+import { Crabs } from './components/Crabs.tsx'
+import { Island } from './components/Island.tsx'
+import { Ocean } from './components/Ocean.tsx'
+import { Palms } from './components/Palms.tsx'
+import { Sky } from './components/Sky.tsx'
+import { Vegetation } from './components/Vegetation.tsx'
+import { Wildlife } from './components/Wildlife.tsx'
+import { SPAWN, islandHeight } from './world/terrain.ts'
+import { sharedUniforms } from './world/uniforms.ts'
 
 export interface WorldProps {
   position?: [number, number, number]
@@ -11,65 +18,26 @@ export interface WorldProps {
 }
 
 export const World: React.FC<WorldProps> = ({ position = [0, 0, 0], scale = 1 }) => {
-  const groundRef = useRef<Mesh>(null)
-  const worldSize = WORLD_CONFIG.size * scale
-  const wallHeight = WORLD_CONFIG.wallHeight * scale
-  const wallThickness = WORLD_CONFIG.wallThickness * scale
+  useFrame(({ clock }) => {
+    sharedUniforms.uTime.value = clock.elapsedTime
+  })
+
+  const spawnY = islandHeight(SPAWN.x, SPAWN.z)
 
   return (
     <group position={position} scale={scale}>
+      <Sky />
+      <Island />
+      <Ocean />
+      <Palms />
+      <Vegetation />
+      <BeachProps />
+      <Crabs />
+      <Wildlife />
+      <AmbientAudio />
 
-      {/* ========== 環境・照明 ========== */}
-      <Skybox radius={500} />
-      <ambientLight intensity={0.3} />
-      <directionalLight
-        position={[5, 10, 5]}
-        intensity={1.5}
-        castShadow
-        shadow-mapSize-width={512}
-        shadow-mapSize-height={512}
-        shadow-camera-far={80}
-        shadow-camera-left={-30}
-        shadow-camera-right={30}
-        shadow-camera-top={30}
-        shadow-camera-bottom={-30}
-      />
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh ref={groundRef} rotation={[-Math.PI / 2, 0, 0]} position={[0, 0, 0]} receiveShadow>
-          <planeGeometry args={[worldSize, worldSize]} />
-          <meshLambertMaterial color={COLORS.ground} />
-        </mesh>
-      </RigidBody>
-
-      {/* ========== 壁 ========== */}
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[-worldSize / 2, wallHeight / 2, 0]} castShadow>
-          <boxGeometry args={[wallThickness, wallHeight, worldSize]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-      <RigidBody type="fixed" colliders="cuboid" restitution={0} friction={0}>
-        <mesh position={[0, wallHeight / 2, -worldSize / 2]} castShadow>
-          <boxGeometry args={[worldSize, wallHeight, wallThickness]} />
-          <meshLambertMaterial color={COLORS.wall} />
-        </mesh>
-      </RigidBody>
-
-      {/* ========== スポーン ========== */}
-      <group position={[0, 0, 8]}>
-        <SpawnPoint />
+      <group position={[SPAWN.x, spawnY, SPAWN.z]}>
+        <SpawnPoint yaw={SPAWN.yaw} />
       </group>
     </group>
   )

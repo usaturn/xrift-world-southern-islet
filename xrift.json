@@ -1,8 +1,8 @@
 {
   "world": {
     "distDir": "./dist",
-    "title": "サンプルワールド",
-    "description": "React Three FiberとRapierで作られたサンプルワールドです",
+    "title": "AI Slop 南の小島 DeepSeek-V4.1-Flash-1214",
+    "description": "白い砂浜と透き通った海、ヤシの木と潮騒が広がる小さな南国の島。寄せては返す波と、風に揺れる葉や砂浜の生き物たちがゆっくりと時間を進めます。 GitHub: https://github.com/usaturn/xrift-world-southern-islet",
     "thumbnailPath": "thumbnail.png",
     "buildCommand": "npm run build",
     "ignore": [
@@ -26,11 +26,13 @@
     ],
     "physics": {
       "gravity": 9.81,
-      "allowInfiniteJump": true
+      "allowInfiniteJump": true,
+      "allowFly": true,
+      "respawnThreshold": -7
     },
     "camera": {
-      "near": 0.1,
-      "far": 1000
+      "near": 0.05,
+      "far": 2600
     }
   }
 }
