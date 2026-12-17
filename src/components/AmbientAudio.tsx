@@ -384,7 +384,30 @@ export const AmbientAudio: React.FC = () => {
     }
     graphRef.current = graph
     lastUpdateRef.current = -1
+
+    // Browsers start the shared AudioContext suspended when it is created
+    // before any user gesture (including in DevEnvironment). Resume it from
+    // the first real pointer/touch gesture; the gesture event itself provides
+    // the activation that resume() requires. Keeping the listeners attached
+    // also recovers if the OS suspends audio later.
+    const context = graph.ctx
+    const resumeOnGesture = (): void => {
+      if (context.state !== 'running') {
+        void context.resume().catch(() => {
+          // A gesture that is not accepted can retry on the next event.
+        })
+      }
+    }
+    const gestureEvents = ['pointerdown', 'mousedown', 'touchstart', 'click'] as const
+    const listenerOptions: AddEventListenerOptions = { capture: true, passive: true }
+    for (const type of gestureEvents) {
+      document.addEventListener(type, resumeOnGesture, listenerOptions)
+    }
+
     return () => {
+      for (const type of gestureEvents) {
+        document.removeEventListener(type, resumeOnGesture, { capture: true })
+      }
       if (graphRef.current === graph) graphRef.current = null
       disposeAmbientGraph(graph)
     }
